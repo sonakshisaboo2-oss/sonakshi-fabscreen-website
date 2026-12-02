@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FabScreen – From campus to career, in one place</title>
+<meta name="description" content="Campus placement software made in Indore: drives, proctored tests and AI mock interviews on one platform. Student redesign project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06231f;--deep:#0a3d35;--mint:#8ff0c8;--gold:#ffc23d;--coral:#ff7a59;--paper:#f4f7f2;--card:#fff;--muted:#53675f;--line:#dbe5de}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);padding:14px 26px;border-radius:999px;font:700 1rem "DM Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(6,35,31,.82);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:800 1.4rem "Bricolage Grotesque",sans-serif;color:#fff;text-decoration:none}
+.brand span{color:var(--mint)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+.nav a.l{color:#cfe5dd;text-decoration:none;font-weight:500}
+.nav a.l:hover{color:var(--mint)}
+.nav .btn{padding:9px 20px}
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:140px 0 100px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.hero::before{width:480px;height:480px;background:#14866f;top:-120px;right:-80px}
+.hero::after{width:360px;height:360px;background:#b8532f;bottom:-160px;left:-100px;opacity:.35}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:1.2rem;color:#c3dcd3}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+/* hero stack */
+.stack{position:relative;height:420px}
+.fc{position:absolute;background:#fff;color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+.fc small{color:var(--muted);display:block;font-size:.78rem}
+.fc.a{top:0;left:0;width:210px;animation-delay:0s}
+.fc.b{top:120px;right:0;width:250px;animation-delay:-2s}
+.fc.c{bottom:0;left:30px;width:240px;background:var(--gold);animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.ring{--p:82;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--deep) calc(var(--p)*1%),#e3ece6 0);display:grid;place-items:center;margin:8px 0}
+.ring b{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 1.2rem "Bricolage Grotesque"}
+.sc{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center;font-size:.8rem;margin:6px 0}
+.sc i{height:9px;border-radius:9px;background:linear-gradient(90deg,var(--deep),#2fbf98);width:var(--w)}
+.sc span{display:block;background:#e3ece6;border-radius:9px}
+.fc.c strong{font:800 1.15rem "Bricolage Grotesque"}
+/* marquee */
+.mq{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0;font:800 1.15rem "Bricolage Grotesque"}
+.mq div{display:inline-block;animation:mq 30s linear infinite}
+.mq span{margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:32px}
+.bc{background:var(--card);border-radius:24px;padding:26px;border:1px solid var(--line);overflow:hidden}
+.bc p{color:var(--muted);font-size:.97rem;margin:0}
+.w3{grid-column:span 3}.w2{grid-column:span 2}.w4{grid-column:span 4}
+.dark{background:var(--deep);color:#fff;border:0}.dark p{color:#bfe0d4}
+.warm{background:var(--coral);color:#1b0a05;border:0}.warm p{color:#3a1409}
+.mint{background:var(--mint);border:0}.mint p{color:#0b3b30}
+.fb{display:grid;grid-template-columns:84px 1fr 34px;gap:8px;align-items:center;font-size:.85rem;margin:7px 0}
+.fb i{height:16px;border-radius:6px;background:var(--mint);width:var(--w)}
+.bubble{background:rgba(255,255,255,.14);border-radius:14px 14px 14px 2px;padding:10px 14px;font-size:.88rem;margin:10px 0;max-width:90%}
+.bubble.me{margin-left:auto;background:var(--gold);color:var(--ink);border-radius:14px 14px 2px 14px}
+.face{width:92px;height:92px;border:3px dashed var(--ink);border-radius:20px;display:grid;place-items:center;font-size:2.2rem;margin:10px 0;position:relative}
+.face::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--ink);animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{from{top:8%}to{top:90%}}
+.chk{list-style:none;padding:0;margin:12px 0 0;font-size:.9rem}
+.chk li::before{content:"✓ ";font-weight:800;color:var(--deep)}
+/* tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tabs button{font:700 1rem "DM Sans";padding:11px 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.panel{background:var(--ink);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;min-height:240px}
+.panel h3{font-size:1.8rem}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.panel li{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 16px}
+/* journey */
+.road{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px;position:relative}
+.road::before{content:"";position:absolute;top:22px;left:4%;right:4%;border-top:4px dotted var(--deep)}
+.st{position:relative;text-align:center}
+.st b{width:46px;height:46px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 12px;font:800 1.1rem "Bricolage Grotesque";position:relative;z-index:1;border:4px solid var(--paper)}
+.st h3{font-size:1rem;margin-bottom:4px}
+.st p{font-size:.88rem;color:var(--muted);margin:0 auto}
+/* about contact */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact{background:var(--ink);color:#fff;border-radius:36px 36px 0 0}
+.contact p{color:#c3dcd3}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:.92rem}
+input,select,textarea{font:inherit;padding:13px 14px;border-radius:12px;border:2px solid transparent;background:#e9f3ee;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0}
+textarea{min-height:110px;resize:vertical}
+#msg{min-height:1.4em;color:var(--gold);font-weight:500}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+footer{background:var(--ink);color:#8fb3a6;padding:0 0 32px;font-size:.88rem}
+footer a{color:#fff}
+@media(max-width:860px){
+ .hero .wrap,.two,.panel{grid-template-columns:1fr}
+ .stack{height:380px}
+ .w3,.w2,.w4{grid-column:span 6}
+ .road{grid-template-columns:1fr 1fr;row-gap:28px}.road::before{display:none}
+ .nav ul li:not(:last-child){display:none}
+ section{padding:56px 0}.hero{padding-top:110px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#home">Fab<span>Screen</span></a>
+ <ul>
+  <li><a class="l" href="#platform">Platform</a></li>
+  <li><a class="l" href="#who">Who it's for</a></li>
+  <li><a class="l" href="#drive">A drive</a></li>
+  <li><a class="l" href="#about">About</a></li>
+  <li><a class="btn" href="#contact">Book a demo</a></li>
+ </ul>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+ <div>
+  <h1>From campus to career, <em>in one place.</em></h1>
+  <p class="lead">Drives, proctored tests and AI mock interviews on a single platform, so placement season stops living in spreadsheets and WhatsApp forwards.</p>
+  <div class="cta"><a class="btn" href="#contact">Book a demo</a><a class="btn ghost" href="#platform">Explore the platform</a></div>
+ </div>
+ <div class="stack" aria-hidden="true">
+  <div class="fc a"><small>Student readiness</small><div class="ring"><b>82%</b></div><small>Mock rounds done</small></div>
+  <div class="fc b"><small>AI interview score</small>
+   <div class="sc">Clarity<span><i style="--w:78%"></i></span></div>
+   <div class="sc">Depth<span><i style="--w:70%"></i></span></div>
+   <div class="sc">Relevance<span><i style="--w:91%"></i></span></div></div>
+  <div class="fc c"><small>Just now</small><strong>Offer accepted 🎉</strong><small>Sample data for illustration</small></div>
+ </div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div>
+ <span>Seasons and drives ✦</span><span>Verified profiles ✦</span><span>AI resume builder ✦</span><span>AI mock interviews ✦</span><span>Proctored tests ✦</span><span>Question bank ✦</span><span>Panel interviews ✦</span><span>Hackathons ✦</span><span>Announcements ✦</span><span>NIRF reports ✦</span>
+ <span>Seasons and drives ✦</span><span>Verified profiles ✦</span><span>AI resume builder ✦</span><span>AI mock interviews ✦</span><span>Proctored tests ✦</span><span>Question bank ✦</span><span>Panel interviews ✦</span><span>Hackathons ✦</span><span>Announcements ✦</span><span>NIRF reports ✦</span>
+</div></div>
+
+<section id="platform"><div class="wrap">
+ <h2>Everything placement season needs, working together.</h2>
+ <p>Every tool reads from the same student record, so a change in one place shows up everywhere.</p>
+ <div class="bento">
+  <div class="bc dark w4"><h3>A live funnel for every drive</h3><p>From eligible to placed, updated as it happens. Sample drive:</p>
+   <div class="fb">Eligible<i style="--w:100%"></i><b>412</b></div>
+   <div class="fb">Applied<i style="--w:70%"></i><b>286</b></div>
+   <div class="fb">Shortlisted<i style="--w:29%"></i><b>118</b></div>
+   <div class="fb">Placed<i style="--w:7%"></i><b>27</b></div></div>
+  <div class="bc mint w2"><h3>Proctoring you can trust</h3><div class="face">🙂</div><p>Identity, camera and tab checks run quietly in the background.</p></div>
+  <div class="bc warm w2"><h3>Reports in minutes</h3><p>Offers, salaries and companies by branch, ready for leadership and NIRF.</p></div>
+  <div class="bc dark w4"><h3>AI interviews that know the role</h3>
+   <div class="bubble">Your job description mentions REST APIs. How would you version one without breaking clients?</div>
+   <div class="bubble me">I'd put the version in the URL and keep old versions running during a deprecation window.</div></div>
+  <div class="bc w3"><h3>A question bank that is reviewed</h3><p>Generate or upload questions. Nothing goes live until a reviewer approves it.</p>
+   <ul class="chk"><li>Technical question approved</li><li>Aptitude question approved</li><li>HR question in review</li></ul></div>
+  <div class="bc w3"><h3>No one misses an update</h3><p>Students hear about every shortlist, time change and result by email and in the app, and the cell can see who was told what, and when.</p></div>
+ </div>
+</div></section>
+
+<section id="who" style="background:#e5eee8"><div class="wrap">
+ <h2>Built for everyone in the room.</h2>
+ <div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-k="0">Colleges</button>
+  <button role="tab" aria-selected="false" data-k="1">Students</button>
+  <button role="tab" aria-selected="false" data-k="2">Companies</button>
+ </div>
+ <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section id="drive"><div class="wrap">
+ <h2>One drive, start to finish.</h2>
+ <div class="road">
+  <div class="st"><b>1</b><h3>Plan</h3><p>Set batches and eligibility once.</p></div>
+  <div class="st"><b>2</b><h3>Publish</h3><p>Eligible students are notified.</p></div>
+  <div class="st"><b>3</b><h3>Prepare</h3><p>AI mock prep for each round.</p></div>
+  <div class="st"><b>4</b><h3>Assess</h3><p>Proctored tests and interviews.</p></div>
+  <div class="st"><b>5</b><h3>Offer</h3><p>Students move to placed.</p></div>
+  <div class="st"><b>6</b><h3>Report</h3><p>Numbers ready to export.</p></div>
+ </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap two">
+ <div><h2>Made in Indore, for Indian campuses.</h2></div>
+ <div><p>FabScreen is campus placement and hiring software from Fab Hr Solution Pvt Ltd. Colleges use it to run the placement season. Companies use it to run their hiring, with AI screening, proctored assessments and interviews included.</p>
+ <p>It is built around how placement cells actually work, not around how software is usually sold.</p></div>
+</div></section>
+</main>
+
+<section class="contact" id="contact"><div class="wrap two">
+ <div><h2>Let's plan your next season.</h2>
+  <p>Tell us about your college or company. The walkthrough is built around how you run drives today.</p>
+  <div class="links"><a class="btn ghost" href="mailto:saksham@fabhr.in">Email us</a><a class="btn ghost" href="https://wa.me/919893569668?text=Hi%2C%20I'd%20like%20a%20FabScreen%20demo." target="_blank" rel="noopener">WhatsApp</a></div></div>
+ <form id="f" novalidate>
+  <label>Your name<input id="n" required autocomplete="name"></label>
+  <label>Email<input id="e" type="email" required autocomplete="email"></label>
+  <label>I am from a<select id="t"><option>College</option><option>Company</option><option>Other</option></select></label>
+  <label>Message<textarea id="m" required></textarea></label>
+  <button class="btn" type="submit">Send request</button>
+  <div id="msg" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+<footer><div class="wrap"><p>&copy; 2026 Fab Hr Solution Pvt Ltd, Indore, India. Website redesign made as a student project with the owner's permission. Live product: <a href="https://fabscreen.in/" target="_blank" rel="noopener">fabscreen.in</a></p></div></footer>
+
+<script>
+var D=[
+ ["Run the whole season from one funnel",["Turn a recruiter's requirement into a live drive","Eligibility rules applied for you","NIRF-ready season reports"]],
+ ["Practise for the company that is coming",["Mock questions written from the job description","Easy, medium or hard, with bookmarks","Updates on every step of your drive"]],
+ ["Hire from verified, scored candidates",["Post a requirement and screen with AI","Proctored tests and AI or panel interviews","Track every candidate to offer"]]
+];
+var tabs=document.querySelectorAll('.tabs button'),p=document.getElementById('panel');
+function show(k){
+ tabs.forEach(function(b,i){b.setAttribute('aria-selected',i==k)});
+ p.innerHTML='<h3>'+D[k][0]+'</h3><ul>'+D[k][1].map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.k)})});
+show(0);
+document.getElementById('f').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),
+ t=document.getElementById('t').value,m=document.getElementById('m').value.trim(),o=document.getElementById('msg');
+ if(!n||!m||!/^\S+@\S+\.\S+$/.test(e)){o.textContent='Please add your name, a valid email and a message.';return}
+ location.href='mailto:saksham@fabhr.in?subject='+encodeURIComponent('Demo request from '+n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nFrom: '+t+'\n\n'+m);
+ o.textContent='Opening your email app. Press send there to finish.';
+});
+</script>
+</body>
+</html>
