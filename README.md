@@ -47,4 +47,4 @@ Download or clone the repo and open `index.html` in a browser. No build step is 
 
 ## Author
 
-YOUR NAME – ROLL NO
+SONAKSHI SABOO – 	26121254
